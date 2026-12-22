@@ -35,15 +35,18 @@
     },
     "require-dev": {
         "phil/poll": "^0.1.1@dev",
-        "phil/poll-bundle": "^0.4@dev",
-        "phil/privacy-bundle": "^0.5@dev",
+        "phil/poll-bundle": "^0.5@dev",
+        "phil/privacy-bundle": "^0.6@dev",
         "phil/resource": "^0.1@dev",
         "phpunit/phpunit": "^13.4",
-        "symfony/cache": "^8.2",
+        "symfony/cache": "^8.2.2",
         "symfony/console": "^8.2",
         "symfony/translation": "^8.2",
         "symfony/twig-bridge": "^8.2",
-        "twig/twig": "^3.31.1"
+        "twig/twig": "^3.32.1"
+    },
+    "conflict": {
+        "twig/twig": "<3.32.1"
     },
     "suggest": {
         "phil/poll-bundle": "Runs the consultations, a choice among ideas by a poll, through phil_ideas.consultations.",
@@ -65,7 +68,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }

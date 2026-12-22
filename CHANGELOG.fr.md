@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1d6062ddba9cae45cd8a9afcd299fb910af2c3c54af66333c2ff26db08d7d3a0 -->
+<!-- phil-dev source-sha256=cd1b635d8f4607fc1ef9d211be1846516120cd4ffd5a9903f4ee2b74051420ff -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,21 @@
 Tous les changements notables de `phil/ideas-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-22
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/poll-bundle` 0.5, la version mineure qui sort avec lui, et aucune plus
+  ancienne.
+- Les dépendances de développement prennent `phil/privacy-bundle` 0.6, la version mineure publiée le 2026-12-11, et
+  aucune plus ancienne.
+
+### Sécurité
+
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
 
 ## 0.2.0-alpha - 2026-12-11
 
