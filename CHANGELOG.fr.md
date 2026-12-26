@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=cd1b635d8f4607fc1ef9d211be1846516120cd4ffd5a9903f4ee2b74051420ff -->
+<!-- phil-dev source-sha256=cf67b91be0e14bad0fe05ce48b0bb82e10f321ba2345551348e5679d261e09a4 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,20 @@
 Tous les changements notables de `phil/ideas-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-26
+
+### Ajouté
+
+- `IdeasPrivacy` exporte autant qu'il efface : une demande d'accès de `phil/privacy-bundle` 0.6.4 ou plus récent donne
+  les idées qu'un membre a écrites et celles qu'il appuie. `IdeasMaintenance::export()` donne les mêmes données à une
+  application qui ne l'a pas.
+
+### Modifié
+
+- **Rupture** : `IdeaRepositoryInterface` gagne `ideasBy()` et `supportsAfter()` : votre propre stockage les réalise.
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
 
 ## 0.2.1-alpha - 2026-12-22
 
