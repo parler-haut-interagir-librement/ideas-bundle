@@ -6,6 +6,28 @@ All notable changes to `phil/ideas-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2026-12-29
+
+**When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which
+brings the keys to `utf8mb4_bin` and keeps every row; it stops if two of them differ by final spaces only. See
+[Upgrading from 0.3](doc/installation.md#upgrading-from-03). On PostgreSQL, there is nothing to run.
+
+### Security
+
+- On MySQL and MariaDB, the support of `ann` is counted after that of `Ann`, and no longer removes it; erasing one no
+  longer erases the other, and the board `News` is no longer read for `news`: these columns set no collation, so that
+  they folded case and accents. `BinaryKeysListener` gives them `utf8mb4_bin`.
+- **Break**: the identifier of a member that ends with a space is refused, `InvalidIdea`: `utf8mb4_bin` ignores the
+  space, and MySQL and MariaDB would take two members for one. What an earlier version wrote under such an identifier is
+  never read, counted nor removed for the member without the space; the guide says how to repair it.
+
+### Fixed
+
+- The pages have no inline style any more, which a strict content security policy refused: their look comes from
+  `public/ideas.css`, which `assets:install` publishes.
+- The pages follow the dark theme of the reader, and a long address breaks instead of widening a page of 320 pixels.
+- The line breaks of a text are written as `<br>`, so they show in a layout of the application too.
+
 ## 0.3.0-alpha - 2026-12-26
 
 ### Added

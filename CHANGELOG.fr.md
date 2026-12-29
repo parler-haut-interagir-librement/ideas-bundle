@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=cf67b91be0e14bad0fe05ce48b0bb82e10f321ba2345551348e5679d261e09a4 -->
+<!-- phil-dev source-sha256=62f5af725a4cde41000d33217aee3991c50066bb9d2a4517adedbedd3bf6323d -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,30 @@
 Tous les changements notables de `phil/ideas-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène les clés à `utf8mb4_bin` et garde chaque ligne ; elle s'arrête si deux d'entre elles ne diffèrent que par des
+espaces finales. Voir [Mise à niveau depuis 0.3](doc/fr/installation.md#mise-à-niveau-depuis-03). Sur PostgreSQL, il n'y
+a rien à exécuter.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, l'appui d'`ann` est compté après celui d'`Ann`, et ne l'enlève plus ; effacer l'une n'efface
+  plus l'autre, et le tableau `News` n'est plus lu pour `news` : ces colonnes ne fixaient aucune collation, si bien
+  qu'elles ignoraient la casse et les accents. `BinaryKeysListener` leur donne `utf8mb4_bin`.
+- **Rupture** : l'identifiant d'un membre qui finit par une espace est refusé, `InvalidIdea` : `utf8mb4_bin` ignore
+  l'espace, et MySQL et MariaDB prendraient deux membres pour un seul. Ce qu'une version précédente a écrit sous un tel
+  identifiant n'est jamais lu, compté ni enlevé pour le membre sans l'espace ; le guide dit comment le réparer.
+
+### Corrigé
+
+- Les pages n'ont plus de style écrit dans leur code, qu'une politique de sécurité du contenu stricte refusait : leur
+  apparence vient de `public/ideas.css`, que `assets:install` publie.
+- Les pages suivent le thème sombre de la personne, et une longue adresse se coupe au lieu d'élargir une page de 320
+  pixels.
+- Les sauts de ligne d'un texte sont écrits en `<br>` : ils se voient aussi dans une mise en page de l'application.
 
 ## 0.3.0-alpha - 2026-12-26
 
