@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=62f5af725a4cde41000d33217aee3991c50066bb9d2a4517adedbedd3bf6323d -->
+<!-- phil-dev source-sha256=e0980101cf5942c1c2acdb1aaa1c920d37d63d1898dda5b3101b182210e988ea -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,29 @@
 Tous les changements notables de `phil/ideas-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.0-alpha - 2027-01-01
+
+### Modifié
+
+- **Rupture** : `IdeaRepositoryInterface` gagne `change()`, `updatesBy()` et `consultationsBy()` : un magasin à vous
+  les implémente.
+- Les dépendances de développement prennent `phil/poll-bundle` 0.6, sa dernière version de sécurité, et aucune
+  antérieure.
+- Refuse `phil/poll-bundle` avant la 0.6, sa dernière version de sécurité, quand il est installé.
+
+### Corrigé
+
+- Deux membres qui appuient une idée en même temps sont tous deux dans son compte, et `ResponseThresholdReached` est
+  envoyé une seule fois : les appuis sont comptés sur l'idée relue sous un verrou.
+- Appuyer une idée, retirer un appui ou fusionner dans une idée qu'une autre requête supprime entre-temps lance
+  `IdeaNotFound`, et n'annonce rien.
+- Le bouton d'appui dit son compte dans son nom accessible, avant ce qu'il fait : la commande vocale ne le trouvait pas
+  par le texte montré, et un lecteur d'écran ne disait jamais le compte. Une copie de `support.html.twig` dans
+  l'application reprend le changement.
+- L'export d'un membre donne les changements de statut et les réponses qu'il a écrits comme modérateur, sous `updates`,
+  les consultations qu'il a ouvertes ou fermées, avec la question, sous `consultations`, et l'identifiant de chaque idée
+  écrite ou appuyée.
 
 ## 0.4.0-alpha - 2026-12-29
 

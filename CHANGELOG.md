@@ -6,6 +6,28 @@ All notable changes to `phil/ideas-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.5.0-alpha - 2027-01-01
+
+### Changed
+
+- **Break**: `IdeaRepositoryInterface` gains `change()`, `updatesBy()` and `consultationsBy()`: a store of your own
+  implements them.
+- The development requirements take `phil/poll-bundle` 0.6, its latest security release, and no earlier one.
+- Refuses `phil/poll-bundle` before 0.6, its latest security release, when installed.
+
+### Fixed
+
+- Two members who support an idea at once are both in its count, and `ResponseThresholdReached` is dispatched once: the
+  supports are counted on the idea read again under a lock.
+- Supporting an idea, withdrawing a support or merging into an idea that another request deletes meanwhile throws
+  `IdeaNotFound`, and announces nothing.
+- The support button says its count in its accessible name, before what it does: voice control did not find it by the
+  text it shows, and a screen reader never said the count. A copy of `support.html.twig` in the application takes the
+  change.
+- The export of a member gives the changes of status and the responses they wrote as a moderator, under `updates`, the
+  consultations they opened or closed, with the question, under `consultations`, and the identifier of each idea,
+  written or supported.
+
 ## 0.4.0-alpha - 2026-12-29
 
 **When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which
